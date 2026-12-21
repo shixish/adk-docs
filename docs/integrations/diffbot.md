@@ -64,7 +64,7 @@ You can also run the server locally with `uvx`.
         from google.adk.tools.mcp_tool.mcp_session_manager import StdioConnectionParams
         from mcp import StdioServerParameters
 
-        DIFFBOT_TOKEN = "YOUR_DIFFBOT_TOKEN"
+        DIFFBOT_API_TOKEN = "YOUR_DIFFBOT_TOKEN"
 
         root_agent = Agent(
             model="gemini-flash-latest",
@@ -79,7 +79,7 @@ You can also run the server locally with `uvx`.
                                 "diffbot-mcp",
                             ],
                             env={
-                                "DIFFBOT_TOKEN": DIFFBOT_TOKEN,
+                                "DIFFBOT_API_TOKEN": DIFFBOT_API_TOKEN,
                             }
                         ),
                         timeout=30,
@@ -122,7 +122,7 @@ You can also run the server locally with `uvx`.
         ```typescript
         import { LlmAgent, MCPToolset } from "@google/adk";
 
-        const DIFFBOT_TOKEN = "YOUR_DIFFBOT_TOKEN";
+        const DIFFBOT_API_TOKEN = "YOUR_DIFFBOT_TOKEN";
 
         const rootAgent = new LlmAgent({
             model: "gemini-flash-latest",
@@ -135,7 +135,7 @@ You can also run the server locally with `uvx`.
                         command: "uvx",
                         args: ["diffbot-mcp"],
                         env: {
-                            DIFFBOT_TOKEN: DIFFBOT_TOKEN,
+                            DIFFBOT_API_TOKEN: DIFFBOT_API_TOKEN,
                         },
                     },
                 }),
@@ -206,10 +206,15 @@ You can also pass it as a `token` query parameter, for example
 
 The local server reads your token from these sources, in order:
 
-- `DIFFBOT_TOKEN` or `DIFFBOT_API_TOKEN`: Environment variable that holds your
-  Diffbot token.
+- `DIFFBOT_API_TOKEN`: Environment variable that holds your Diffbot token.
 - `~/.diffbot/credentials`: A file containing a `DIFFBOT_API_TOKEN=<token>`
   line, shared with other Diffbot command-line tools.
+
+!!! warning "Deprecated environment variable"
+
+    The local server still accepts the older `DIFFBOT_TOKEN` environment
+    variable, but it is deprecated and will be removed in the next version of
+    the Diffbot MCP server. Use `DIFFBOT_API_TOKEN` instead.
 
 ## Additional resources
 
