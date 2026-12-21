@@ -96,7 +96,7 @@ You can also run the server locally with `uvx`.
         from google.adk.tools.mcp_tool import McpToolset
         from google.adk.tools.mcp_tool.mcp_session_manager import StreamableHTTPConnectionParams
 
-        DIFFBOT_TOKEN = "YOUR_DIFFBOT_TOKEN"
+        DIFFBOT_API_TOKEN = "YOUR_DIFFBOT_TOKEN"
 
         root_agent = Agent(
             model="gemini-flash-latest",
@@ -107,7 +107,7 @@ You can also run the server locally with `uvx`.
                     connection_params=StreamableHTTPConnectionParams(
                         url="https://mcp.diffbot.com/mcp",
                         headers={
-                            "Authorization": f"Bearer {DIFFBOT_TOKEN}",
+                            "Authorization": f"Bearer {DIFFBOT_API_TOKEN}",
                         },
                     ),
                 )
@@ -150,7 +150,7 @@ You can also run the server locally with `uvx`.
         ```typescript
         import { LlmAgent, MCPToolset } from "@google/adk";
 
-        const DIFFBOT_TOKEN = "YOUR_DIFFBOT_TOKEN";
+        const DIFFBOT_API_TOKEN = "YOUR_DIFFBOT_TOKEN";
 
         const rootAgent = new LlmAgent({
             model: "gemini-flash-latest",
@@ -163,7 +163,7 @@ You can also run the server locally with `uvx`.
                     transportOptions: {
                         requestInit: {
                             headers: {
-                                Authorization: `Bearer ${DIFFBOT_TOKEN}`,
+                                Authorization: `Bearer ${DIFFBOT_API_TOKEN}`,
                             },
                         },
                     },
@@ -209,12 +209,6 @@ The local server reads your token from these sources, in order:
 - `DIFFBOT_API_TOKEN`: Environment variable that holds your Diffbot token.
 - `~/.diffbot/credentials`: A file containing a `DIFFBOT_API_TOKEN=<token>`
   line, shared with other Diffbot command-line tools.
-
-!!! warning "Deprecated environment variable"
-
-    The local server still accepts the older `DIFFBOT_TOKEN` environment
-    variable, but it is deprecated and will be removed in the next version of
-    the Diffbot MCP server. Use `DIFFBOT_API_TOKEN` instead.
 
 ## Additional resources
 
